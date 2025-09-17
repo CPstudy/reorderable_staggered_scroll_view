@@ -173,6 +173,9 @@ class ReorderableStaggeredScrollView extends StatefulWidget {
   /// A callback called when a drag operation is completed.
   final void Function(ReorderableStaggeredScrollViewListItem)? onDragCompleted;
 
+  /// A callback called when a drag operation is completed.
+  final void Function(List<ReorderableStaggeredScrollViewListItem>)? onReordered;
+
   /// The scroll controller for the scroll view.
   final ScrollController? scrollController;
 
@@ -259,6 +262,7 @@ class ReorderableStaggeredScrollView extends StatefulWidget {
     this.onDraggableCanceled,
     this.onDragEnd,
     this.onDragCompleted,
+    this.onReordered,
     this.scrollController,
     this.isDragNotification = false,
     this.draggingWidgetOpacity = 0.5,
@@ -312,6 +316,7 @@ class ReorderableStaggeredScrollView extends StatefulWidget {
     void Function(DraggableDetails, ReorderableStaggeredScrollViewGridItem)?
         onDragEnd,
     void Function(ReorderableStaggeredScrollViewGridItem)? onDragCompleted,
+    void Function(List<ReorderableStaggeredScrollViewGridItem>)? onReordered,
     this.scrollController,
     this.isDragNotification = false,
     this.draggingWidgetOpacity = 0.5,
@@ -404,7 +409,11 @@ class ReorderableStaggeredScrollView extends StatefulWidget {
         onDragCompleted = (onDragCompleted == null
             ? null
             : (ReorderableStaggeredScrollViewListItem item) => onDragCompleted(
-                item as ReorderableStaggeredScrollViewGridItem));
+                item as ReorderableStaggeredScrollViewGridItem)),
+        onReordered = (onReordered == null
+            ? null
+            : (List<ReorderableStaggeredScrollViewListItem> items) => onReordered(
+                items as List<ReorderableStaggeredScrollViewGridItem>));
 
   @override
   State<ReorderableStaggeredScrollView> createState() =>

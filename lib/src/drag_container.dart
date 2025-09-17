@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:nativewrappers/_internal/vm/lib/ffi_allocation_patch.dart';
 
 import 'package:flutter/material.dart';
 
@@ -74,6 +75,7 @@ class DragContainer<T extends ReorderableStaggeredScrollViewListItem>
       onDraggableCanceled;
   final void Function(DraggableDetails details, T data)? onDragEnd;
   final void Function(T data)? onDragCompleted;
+  final void Function(List<T> data)? onReoredred;
   final ScrollController? scrollController;
   final bool isDragNotification;
   final double draggingWidgetOpacity;
@@ -100,6 +102,7 @@ class DragContainer<T extends ReorderableStaggeredScrollViewListItem>
     this.onDraggableCanceled,
     this.onDragEnd,
     this.onDragCompleted,
+    this.onReoredred,
     this.scrollController,
     this.isDragNotification = false,
     this.draggingWidgetOpacity = 0.5,
@@ -341,6 +344,7 @@ class _DragContainerState<T extends ReorderableStaggeredScrollViewListItem>
               setDragStart(isDragStart: false);
               endAnimation();
               widget.onDragCompleted?.call(data);
+              widget.onReoredred?.call(widget.dataList);
             },
             child: child,
           );
@@ -371,6 +375,7 @@ class _DragContainerState<T extends ReorderableStaggeredScrollViewListItem>
               setDragStart(isDragStart: false);
               endAnimation();
               widget.onDragCompleted?.call(data);
+              widget.onReoredred?.call(widget.dataList);
             },
             child: child,
           );
