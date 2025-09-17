@@ -233,6 +233,12 @@ class ReorderableStaggeredScrollView extends StatefulWidget {
   /// The axis direction of the grid, if applicable.
   final AxisDirection? axisDirection;
 
+  /// The main axis spacing.
+  final double mainAxisSpacing;
+
+  /// The cross axis spacing.
+  final double crossAxisSpacing;
+
   /// Constructor for creating a ReorderableStaggeredScrollView in a list layout.
   const ReorderableStaggeredScrollView.list({
     super.key,
@@ -271,7 +277,9 @@ class ReorderableStaggeredScrollView extends StatefulWidget {
     this.isNotDragList,
   })  : axisDirection = null,
         isList = true,
-        crossAxisCount = 1;
+        crossAxisCount = 1,
+        mainAxisSpacing = 0,
+        crossAxisSpacing = 0;
 
   ReorderableStaggeredScrollView.grid({
     super.key,
@@ -291,6 +299,8 @@ class ReorderableStaggeredScrollView extends StatefulWidget {
     this.restorationId,
     this.clipBehavior = Clip.hardEdge,
     this.axis,
+    this.mainAxisSpacing = 0,
+    this.crossAxisSpacing = 0,
     this.hitTestBehavior = HitTestBehavior.translucent,
 
     /// A function that builds the feedback widget during dragging.
@@ -535,6 +545,8 @@ class _ReorderableStaggeredScrollViewState
                   return StaggeredGrid.count(
                     crossAxisCount: widget.crossAxisCount,
                     axisDirection: widget.axisDirection,
+                    mainAxisSpacing: widget.mainAxisSpacing,
+                    crossAxisSpacing: widget.crossAxisSpacing,
                     children: children,
                   );
                 },
