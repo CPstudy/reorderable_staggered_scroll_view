@@ -451,6 +451,7 @@ class _ReorderableStaggeredScrollViewState
       onDraggableCanceled: widget.onDraggableCanceled,
       onDragEnd: widget.onDragEnd,
       onDragCompleted: widget.onDragCompleted,
+      onReoredred: widget.onReordered,
       scrollController: widget.scrollController,
       isDragNotification: widget.isDragNotification,
       draggingWidgetOpacity: widget.draggingWidgetOpacity,
